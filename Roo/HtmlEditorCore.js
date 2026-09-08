@@ -938,6 +938,14 @@ Roo.extend(Roo.HtmlEditorCore, Roo.Component,  {
         if (e && (e.ctrlKey || e.metaKey) && e.keyCode === 90) {
             return; // we do not handle this.. (undo manager does..)
         }
+        // Keep <a> cards/links as real anchors — do not navigate away from the editor.
+        if (e && e.type == 'click') {
+            var t = e.getTarget ? e.getTarget() : (e.target || e.srcElement);
+            var a = t && t.closest ? t.closest('a') : null;
+            if (a) {
+                e.preventDefault();
+            }
+        }
         // clicking a 'block'?
         
         // in theory this detects if the last element is not a br, then we try and do that.

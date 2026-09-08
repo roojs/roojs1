@@ -403,6 +403,14 @@ Roo.apply(Roo.form.HtmlEditor.ToolbarContext.prototype,  {
         this.tb =  typeof(this.toolbars[tn]) != 'undefined' ? this.toolbars[tn] : this.toolbars['*'];
         
         this.tb.el.show();
+        if (this.tb.removeBlockBtn) {
+            var showRemove = block ? block.deleteTitle !== false : false;
+            if (!block && sel && sel.tagName != 'BODY' && sel.tagName != 'HTML') {
+                var rp = sel.parentNode;
+                showRemove = !(rp && (rp.tagName == 'BODY' || rp.tagName == 'HTML'));
+            }
+            this.tb.removeBlockBtn.setVisible(showRemove);
+        }
         // update name
         this.tb.items.first().el.innerHTML = left_label + ':&nbsp;';
 
@@ -711,7 +719,7 @@ Roo.apply(Roo.form.HtmlEditor.ToolbarContext.prototype,  {
         
         tb.addFill();
         if (show_delete) {
-            tb.addButton({
+            tb.removeBlockBtn = tb.addButton({
                 text: block && block.deleteTitle ? block.deleteTitle  : 'Remove Block or Formating', // remove the tag, and puts the children outside...
         
                 listeners : {
