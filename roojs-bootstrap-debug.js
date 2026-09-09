@@ -30628,6 +30628,9 @@ Roo.htmleditor.Block.prototype = {
 
     /** Called on sync clone for each [data-block] before FilterAttributes. Override to strip derived DOM. */
     beforeSave : function(node) {},
+
+    /** Called after Insert block places HTML. Override when the block needs follow-up (e.g. POST). */
+    afterInsert : function(field, pageId) {},
     
     context : false,
     /**
@@ -33635,6 +33638,14 @@ Roo.extend(Roo.HtmlEditorCore, Roo.Component,  {
         
         if (e && (e.ctrlKey || e.metaKey) && e.keyCode === 90) {
             return; // we do not handle this.. (undo manager does..)
+        }
+        // Keep <a> cards/links as real anchors — do not navigate away from the editor.
+        if (e && e.type == 'click') {
+            var t = e.getTarget ? e.getTarget() : (e.target || e.srcElement);
+            var a = t && t.closest ? t.closest('a') : null;
+            if (a) {
+                e.preventDefault();
+            }
         }
         // clicking a 'block'?
         

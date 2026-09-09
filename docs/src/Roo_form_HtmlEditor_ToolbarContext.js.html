@@ -403,6 +403,14 @@
         </span><span class="jsdoc-var">this.tb </span><span class="jsdoc-syntax">=  </span><span class="jsdoc-keyword">typeof</span><span class="jsdoc-syntax">(</span><span class="jsdoc-var">this.toolbars</span><span class="jsdoc-syntax">[</span><span class="jsdoc-var">tn</span><span class="jsdoc-syntax">]) != </span><span class="jsdoc-string">'undefined' </span><span class="jsdoc-syntax">? </span><span class="jsdoc-var">this.toolbars</span><span class="jsdoc-syntax">[</span><span class="jsdoc-var">tn</span><span class="jsdoc-syntax">] : </span><span class="jsdoc-var">this.toolbars</span><span class="jsdoc-syntax">[</span><span class="jsdoc-string">'*'</span><span class="jsdoc-syntax">];
 
         </span><span class="jsdoc-var">this.tb.el.show</span><span class="jsdoc-syntax">();
+        </span><span class="jsdoc-keyword">if </span><span class="jsdoc-syntax">(</span><span class="jsdoc-var">this.tb.removeBlockBtn</span><span class="jsdoc-syntax">) {
+            </span><span class="jsdoc-keyword">var </span><span class="jsdoc-var">showRemove </span><span class="jsdoc-syntax">= </span><span class="jsdoc-var">block </span><span class="jsdoc-syntax">? </span><span class="jsdoc-var">block.deleteTitle </span><span class="jsdoc-syntax">!== </span><span class="jsdoc-keyword">false </span><span class="jsdoc-syntax">: </span><span class="jsdoc-keyword">false</span><span class="jsdoc-syntax">;
+            </span><span class="jsdoc-keyword">if </span><span class="jsdoc-syntax">(!</span><span class="jsdoc-var">block </span><span class="jsdoc-syntax">&amp;&amp; </span><span class="jsdoc-var">sel </span><span class="jsdoc-syntax">&amp;&amp; </span><span class="jsdoc-var">sel.tagName </span><span class="jsdoc-syntax">!= </span><span class="jsdoc-string">'BODY' </span><span class="jsdoc-syntax">&amp;&amp; </span><span class="jsdoc-var">sel.tagName </span><span class="jsdoc-syntax">!= </span><span class="jsdoc-string">'HTML'</span><span class="jsdoc-syntax">) {
+                </span><span class="jsdoc-keyword">var </span><span class="jsdoc-var">rp </span><span class="jsdoc-syntax">= </span><span class="jsdoc-var">sel.parentNode</span><span class="jsdoc-syntax">;
+                </span><span class="jsdoc-var">showRemove </span><span class="jsdoc-syntax">= !(</span><span class="jsdoc-var">rp </span><span class="jsdoc-syntax">&amp;&amp; (</span><span class="jsdoc-var">rp.tagName </span><span class="jsdoc-syntax">== </span><span class="jsdoc-string">'BODY' </span><span class="jsdoc-syntax">|| </span><span class="jsdoc-var">rp.tagName </span><span class="jsdoc-syntax">== </span><span class="jsdoc-string">'HTML'</span><span class="jsdoc-syntax">));
+            }
+            </span><span class="jsdoc-var">this.tb.removeBlockBtn.setVisible</span><span class="jsdoc-syntax">(</span><span class="jsdoc-var">showRemove</span><span class="jsdoc-syntax">);
+        }
         </span><span class="jsdoc-comment">// update name
         </span><span class="jsdoc-var">this.tb.items.first</span><span class="jsdoc-syntax">()</span><span class="jsdoc-var">.el.innerHTML </span><span class="jsdoc-syntax">= </span><span class="jsdoc-var">left_label </span><span class="jsdoc-syntax">+ </span><span class="jsdoc-string">':&amp;nbsp;'</span><span class="jsdoc-syntax">;
 
@@ -711,7 +719,7 @@
 
         </span><span class="jsdoc-var">tb.addFill</span><span class="jsdoc-syntax">();
         </span><span class="jsdoc-keyword">if </span><span class="jsdoc-syntax">(</span><span class="jsdoc-var">show_delete</span><span class="jsdoc-syntax">) {
-            </span><span class="jsdoc-var">tb.addButton</span><span class="jsdoc-syntax">({
+            </span><span class="jsdoc-var">tb.removeBlockBtn </span><span class="jsdoc-syntax">= </span><span class="jsdoc-var">tb.addButton</span><span class="jsdoc-syntax">({
                 </span><span class="jsdoc-var">text</span><span class="jsdoc-syntax">: </span><span class="jsdoc-var">block </span><span class="jsdoc-syntax">&amp;&amp; </span><span class="jsdoc-var">block.deleteTitle </span><span class="jsdoc-syntax">? </span><span class="jsdoc-var">block.deleteTitle  </span><span class="jsdoc-syntax">: </span><span class="jsdoc-string">'Remove Block or Formating'</span><span class="jsdoc-syntax">, </span><span class="jsdoc-comment">// remove the tag, and puts the children outside...
 
                 </span><span class="jsdoc-var">listeners </span><span class="jsdoc-syntax">: {
