@@ -81085,7 +81085,24 @@ Roo.extend(Roo.HtmlEditorCore, Roo.Component,  {
             
             return false;
         }
+        // Ctrl+Shift+V / paste-as-plain-text: no text/html — do not fall through to
+        // Chrome's default (wraps lines in <div>, empty lines as <div><br></div>).
         if (cd.types.indexOf('text/html') < 0 ) {
+            var plain = (cd.getData('text/plain') || '').replace(/\r\n|\r/g, '\n');
+            e.preventDefault();
+            this.owner.fireEvent('beforepaste', this);
+            var doc = this.doc;
+            var frag = doc.createDocumentFragment();
+            plain.split('\n').forEach(function(line, i) {
+                if (i > 0) {
+                    frag.appendChild(doc.createElement('br'));
+                }
+                if (line.length) {
+                    frag.appendChild(doc.createTextNode(line));
+                }
+            });
+            this.insertAtCursor(frag);
+            this.owner.fireEvent('paste', this);
             return false;
         }
 
