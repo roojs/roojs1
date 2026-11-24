@@ -26657,6 +26657,11 @@ Roo.extend(Roo.htmleditor.BlockFigure, Roo.htmleditor.Block, {
             this.caption = dc;
         }
 
+        // a cleared contenteditable caption is a single <br>
+        if (/^<br\s*\/?>$/i.test(this.caption.trim())) {
+            this.caption = '';
+        }
+
         this.caption = this.caption.replaceAll(/"/g, "&quot;");
 
         //this.text_align = this.getVal(node, 'figcaption', 'style','text-align');
