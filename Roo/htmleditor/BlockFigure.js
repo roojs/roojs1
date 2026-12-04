@@ -461,6 +461,11 @@ Roo.extend(Roo.htmleditor.BlockFigure, Roo.htmleditor.Block, {
             this.caption = dc;
         }
 
+        // a cleared contenteditable caption is a single <br>
+        if (/^<br\s*\/?>$/i.test(this.caption.trim())) {
+            this.caption = '';
+        }
+
         this.caption = this.caption.replaceAll(/"/g, "&quot;");
 
         //this.text_align = this.getVal(node, 'figcaption', 'style','text-align');
@@ -468,7 +473,7 @@ Roo.extend(Roo.htmleditor.BlockFigure, Roo.htmleditor.Block, {
         //this.margin = this.getVal(node, 'figure', 'style', 'margin');
 
         this.image_width = this.getVal(node, true, 'data-image-width');
-        this.image_height = this.getVal(node, true, 'data-image-height'); 
+        this.image_height = this.getVal(node, true, 'data-image-height');
         
     },
     removeNode : function()
