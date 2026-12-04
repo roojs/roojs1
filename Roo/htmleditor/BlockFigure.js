@@ -468,7 +468,7 @@ Roo.extend(Roo.htmleditor.BlockFigure, Roo.htmleditor.Block, {
         //this.margin = this.getVal(node, 'figure', 'style', 'margin');
 
         this.image_width = this.getVal(node, true, 'data-image-width');
-        this.image_height = this.getVal(node, true, 'data-image-height');
+        this.image_height = this.getVal(node, true, 'data-image-height'); 
         
     },
     removeNode : function()
