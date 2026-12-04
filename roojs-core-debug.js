@@ -21043,7 +21043,7 @@ Roo.extend(Roo.MarkdownParser, Roo.util.Observable, {
     createRenderer : function(root)
     {
         return {
-            data : { nodes : [root, , , , , ], index : 0 }
+            data : { nodes : [root, undefined, undefined, undefined, undefined], index : 0 }
         };
     },
 
@@ -21274,7 +21274,9 @@ Roo.extend(Roo.MarkdownParser, Roo.util.Observable, {
                         this.parser.pending = pending_with_char;
                         return true;
                     case '\n':
-                        if (this.parser.hr_chars < 3) break;
+                        if (this.parser.hr_chars < 3) {
+                            break;
+                        }
                         this.endTokensToIndent(this.parser.indent_len);
                         this.renderOpenToken(Roo.MarkdownParser.RULE);
                         this.renderCloseToken();
@@ -21346,7 +21348,9 @@ Roo.extend(Roo.MarkdownParser, Roo.util.Observable, {
         The other list types are handled with HORIZONTAL_RULE
         */
         case '+':
-            if (' ' !== char) break; // fail
+            if (' ' !== char) {
+                break; // fail
+            }
         
             this.continueOrAddList(Roo.MarkdownParser.LIST_UNORDERED);
             this.addListItem(2);
@@ -21605,19 +21609,27 @@ Roo.extend(Roo.MarkdownParser, Roo.util.Observable, {
     {
         switch (this.parser.pending.length) {
             case 0:
-                if ('[' !== char) break; // fail
+                if ('[' !== char) {
+                    break; // fail
+                }
                 this.parser.pending = pending_with_char;
                 return true;
             case 1:
-                if (' ' !== char && 'x' !== char) break; // fail
+                if (' ' !== char && 'x' !== char) {
+                    break; // fail
+                }
                 this.parser.pending = pending_with_char;
                 return true;
             case 2:
-                if (']' !== char) break; // fail
+                if (']' !== char) {
+                    break; // fail
+                }
                 this.parser.pending = pending_with_char;
                 return true;
             case 3:
-                if (' ' !== char) break; // fail
+                if (' ' !== char) {
+                    break; // fail
+                }
                 this.renderOpenToken(Roo.MarkdownParser.CHECKBOX);
                 if ('x' === this.parser.pending[1]) {
                 this.renderSetAttr(Roo.MarkdownParser.CHECKED, "");
