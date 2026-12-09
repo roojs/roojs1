@@ -53,7 +53,30 @@ Roo.form.VTypes = function(){
          * @param {String} v The URL
          */
         urlWeb : function(v) {
-            return urlWeb.test(v);
+            var value = String(v == null ? '' : v).trim();
+            if (!/^https?:\/\//i.test(value)) {
+                return false;
+            }
+            var parsed;
+            try {
+                parsed = new URL(value);
+            } catch (e) {
+                return false;
+            }
+            if (parsed.protocol != 'http:' && parsed.protocol != 'https:') {
+                return false;
+            }
+            var host = parsed.hostname;
+            if (!host || host.indexOf('.') == -1 || host.length > 253) {
+                return false;
+            }
+            var labels = host.split('.');
+            for (var i = 0; i < labels.length; i++) {
+                if (!labels[i].length || labels[i].length > 63) {
+                    return false;
+                }
+            }
+            return true;
         },
         /**
          * The error text to display when the url validation function returns false
