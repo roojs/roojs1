@@ -391,7 +391,17 @@ Roo.extend(Roo.bootstrap.form.HtmlEditorToolbar.Context, Roo.bootstrap.nav.Simpl
         } else if (sel && sel.closest('[data-block]')) {
             
             db = sel.closest('[data-block]');
-             
+            // Caption <i contenteditable=true> inside a figure: edit the caption, do not select the figure.
+            var cepar = sel.closest('[contenteditable=true]');
+            if (
+                db &&
+                db.getAttribute('data-block') == 'Figure' &&
+                cepar &&
+                cepar.tagName == 'I' &&
+                cepar.closest('figure') == db
+            ) {
+               db = false;
+            }
         }
         
        

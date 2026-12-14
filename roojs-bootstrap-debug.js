@@ -31063,7 +31063,8 @@ Roo.extend(Roo.htmleditor.BlockFigure, Roo.htmleditor.Block, {
             tag: 'figure',
             'data-block' : 'Figure',
             'data-width' : this.width,
-            'data-caption' : this.caption, 
+            // Escape only for the attribute. The visible <i> keeps real " in caption HTML.
+            'data-caption' : this.caption.replaceAll(/"/g, "&quot;"), 
             'data-caption-display' : this.caption_display,
             'data-image-width' : this.image_width,
             'data-image-height' : this.image_height,
@@ -31134,8 +31135,12 @@ Roo.extend(Roo.htmleditor.BlockFigure, Roo.htmleditor.Block, {
         // this should not really come from the link...
         this.video_url = this.getVal(node, 'div', 'src');
         this.cls = this.getVal(node, 'div', 'class');
-        this.href = this.getVal(node, 'a', 'href');
-        
+        // Image link only: an <a> that wraps the <img>. Ignore caption <a> tags.
+        this.href = '';
+        var imgEl = node.getElementsByTagName('img').item(0);
+        if (imgEl && imgEl.parentNode && imgEl.parentNode.tagName == 'A') {
+            this.href = imgEl.parentNode.getAttribute('href') || '';
+        }
         
         this.image_src = this.getVal(node, 'img', 'src');
          
@@ -31162,15 +31167,14 @@ Roo.extend(Roo.htmleditor.BlockFigure, Roo.htmleditor.Block, {
         var dc = this.getVal(node, true, 'data-caption');
 
         if(this.caption_display == 'none' && dc && dc.length){
-            this.caption = dc;
+            // data-caption may still hold &quot; from the attribute write path
+            this.caption = dc.replaceAll(/&quot;/g, '"');
         }
 
         // a cleared contenteditable caption is a single <br>
         if (/^<br\s*\/?>$/i.test(this.caption.trim())) {
             this.caption = '';
         }
-
-        this.caption = this.caption.replaceAll(/"/g, "&quot;");
 
         //this.text_align = this.getVal(node, 'figcaption', 'style','text-align');
         this.width = this.getVal(node, true, 'data-width');
@@ -35567,6 +35571,17 @@ Roo.extend(Roo.bootstrap.form.HtmlEditorToolbar.Standard, Roo.bootstrap.nav.Simp
             db = sel;
         } else if (sel && sel.closest('[data-block]')) {
             db = sel.closest('[data-block]');
+            // Caption <i contenteditable=true> inside a figure: edit the caption, do not select the figure.
+            var cepar = sel.closest('[contenteditable=true]');
+            if (
+                db &&
+                db.getAttribute('data-block') == 'Figure' &&
+                cepar &&
+                cepar.tagName == 'I' &&
+                cepar.closest('figure') == db
+            ) {
+               db = false;
+            }
         }
         
         Array.from(this.editorcore.doc.body.querySelectorAll('.roo-ed-selection')).forEach(function(e) {
