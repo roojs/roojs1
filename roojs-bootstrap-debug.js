@@ -19721,8 +19721,6 @@ Roo.extend(Roo.bootstrap.form.ComboBox, Roo.bootstrap.form.TriggerField, {
         
         this.list.hide();
         
-        this.hasFocus = false;
-        
         if(this.tickable){
             this.okBtn.hide();
             this.cancelBtn.hide();
