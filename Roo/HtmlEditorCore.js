@@ -361,7 +361,9 @@ Roo.extend(Roo.HtmlEditorCore, Roo.Component,  {
         //Roo.log("HtmlEditorCore:syncValue (EDITOR->TEXT)");
         if(this.initialized){
             
-            if (this.undoManager) {
+            if (this.undoManager
+                && (this.doc.body || this.doc.documentElement).innerHTML != this.undoManager.current_html
+            ) {
                 this.undoManager.addEvent();
             }
 
