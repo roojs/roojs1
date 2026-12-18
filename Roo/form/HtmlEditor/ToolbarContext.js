@@ -357,10 +357,17 @@ Roo.apply(Roo.form.HtmlEditor.ToolbarContext.prototype,  {
         } else if (sel && sel.closest('[data-block]')) {
             
             db = sel.closest('[data-block]');
-            //var cepar = sel.closest('[contenteditable=true]');
-            //if (db && cepar && cepar.tagName != 'BODY') {
-            //   db = false; // we are inside an editable block.. = not sure how we are going to handle nested blocks!?
-            //}   
+            // Caption <i contenteditable=true> inside a figure: edit the caption, do not select the figure.
+            var cepar = sel.closest('[contenteditable=true]');
+            if (
+                db &&
+                db.getAttribute('data-block') == 'Figure' &&
+                cepar &&
+                cepar.tagName == 'I' &&
+                cepar.closest('figure') == db
+            ) {
+               db = false;
+            }
         }
         
         
